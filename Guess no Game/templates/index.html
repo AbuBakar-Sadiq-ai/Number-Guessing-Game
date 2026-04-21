@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='guess_no_game.css') }}">
+    <script src="{{ url_for('static', filename='guess_no_game.js') }}" defer></script>
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎮 Number Guessing Game</h1>
+            <p class="subtitle">Can you guess the secret number?</p>
+        </div>
+
+        <!-- Difficulty Selection (Only shown at start) -->
+        <div class="difficulty-section" id="difficultySection">
+            <p class="difficulty-label">Select Difficulty Level:</p>
+            <div class="difficulty-buttons">
+                <button class="btn btn-easy" data-difficulty="easy">
+                    Easy <span class="range">(1-50)</span>
+                </button>
+                <button class="btn btn-medium" data-difficulty="medium">
+                    Medium <span class="range">(1-100)</span>
+                </button>
+                <button class="btn btn-hard" data-difficulty="hard">
+                    Hard <span class="range">(1-500)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Section (Shown after difficulty selection) -->
+        <div class="game-section" id="gameSection" style="display: none;">
+            <!-- Game Info -->
+            <div class="game-info">
+                <div class="info-card">
+                    <span class="info-label">Attempts:</span>
+                    <span class="info-value" id="attempts">0</span>
+                </div>
+                <div class="info-card">
+                    <span class="info-label">Difficulty:</span>
+                    <span class="info-value" id="difficulty">--</span>
+                </div>
+                <div class="info-card">
+                    <span class="info-label">Timer:</span>
+                    <span class="info-value" id="timer">0s</span>
+                </div>
+            </div>
+
+            <!-- Game Range Display -->
+            <div class="range-display">
+                <p id="rangeText">Guess a number between <strong id="minRange">1</strong> and <strong id="maxRange">100</strong></p>
+            </div>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <input 
+                    type="number" 
+                    id="guessInput" 
+                    class="input-field" 
+                    placeholder="Enter your guess..."
+                    autocomplete="off"
+                >
+                <button class="btn btn-submit" id="submitBtn">Submit Guess</button>
+            </div>
+
+            <!-- Feedback Message -->
+            <div class="feedback-container" id="feedbackContainer" style="opacity: 0;">
+                <div class="feedback-message" id="feedbackMessage"></div>
+            </div>
+
+            <!-- Previous Guesses -->
+            <div class="guesses-section">
+                <h3>Previous Guesses</h3>
+                <div class="guesses-list" id="guessesList">
+                    <p class="empty-state">No guesses yet</p>
+                </div>
+            </div>
+
+            <!-- Score Display (after game ends) -->
+            <div class="score-section" id="scoreSection" style="display: none;">
+                <div class="score-card">
+                    <h2>🎉 Game Complete!</h2>
+                    <p id="scoreText"></p>
+                    <div class="score-stats">
+                        <div class="stat">
+                            <span class="stat-label">Total Attempts:</span>
+                            <span class="stat-value" id="finalAttempts">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Time Taken:</span>
+                            <span class="stat-value" id="finalTime">0s</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Score:</span>
+                            <span class="stat-value" id="finalScore">0</span>
+                        </div>
+                    </div>
+                    <div class="score-comparison">
+                        <p><strong>Best Score:</strong> <span id="bestScore">--</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Game Button -->
+            <button class="btn btn-new-game" id="newGameBtn" style="display: none;">🔄 New Game</button>
+        </div>
+
+        <!-- High Score Display -->
+        <div class="high-score-section">
+            <p>🏆 <strong>Best Score (All Time):</strong> <span id="highScore">--</span></p>
+            <button class="btn btn-reset" id="resetHighScore">Reset High Score</button>
+        </div>
+    </div>
+
+    <!-- Audio Elements for Sound Effects -->
+    <audio id="correctSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAAA=" type="audio/wav">
+    </audio>
+    <audio id="wrongSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAAA=" type="audio/wav">
+    </audio>
+
+</body>
+</html>
